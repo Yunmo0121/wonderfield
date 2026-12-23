@@ -98,7 +98,7 @@ coupling is all-to-all.
 
 ## 6. Checked three ways
 
-**Unit tests** (`npm test`, 38 tests)
+**Unit tests** (`npm test`, 44 tests)
 
 | Test | What it checks |
 |---|---|
@@ -106,10 +106,11 @@ coupling is all-to-all.
 | r of evenly spaced phases | r = 0 |
 | K = 0, D = 0 | θᵢ(t) = θᵢ(0) + ωᵢt to 1e-9 |
 | Same seed twice | bit-identical state |
-| 30 fps vs 144 fps | identical state after the same number of steps |
+| 30, 60, 144 fps and uneven frames | every step taken on time; full state identical to stepping directly |
 | Speed 1× vs 4× | identical state at equal simulated time |
 | Mean-field vs brute force | agree to 1e-12 |
 | Local (R ≈ world) vs global | agree to 1e-12 |
+| Local (R = 0.35), five hand-placed fireflies | coupling equals values worked out by hand; one step moves each phase by (ωᵢ + K cᵢ) Δt, also across 2π |
 | K = 2, global | r > 0.95 after 30 s |
 | K = 0.3 K_c, N = 400 | mean r < 0.2 |
 | Theory curve | zero below K_c, continuous at K_c, → 1 for large K |
