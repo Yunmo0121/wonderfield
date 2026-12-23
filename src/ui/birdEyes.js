@@ -1,7 +1,7 @@
-// Issue 2, Figure 1: Through a Bird's Eyes. A small flock in slow motion; the
-// camera follows one bird and draws what it attends to: three rings, the
+// Issue 2, Figure 1: Through a Fish's Eyes. A small shoal in slow motion, seen
+// from above; the camera follows one fish and draws what it attends to: three rings, the
 // blind spot behind it, its neighbours coloured by zone, and the arrows that
-// add up to the direction it wants to fly. Click any bird to follow it.
+// add up to the direction it wants to swim. Click any fish to follow it.
 
 import { ZoneFlock } from '../worlds/flock/zoneModel.js';
 import { fitCanvasToDisplay, prefersReducedMotion } from '../utils/helpers.js';
@@ -16,14 +16,14 @@ const deg = (r) => Math.round((r * 180) / Math.PI);
 export function mountBirdEyes(host) {
   host.innerHTML = `
     <div class="eyes">
-      <div class="eyes__stage"><canvas aria-label="A flock seen from above. One bird is followed: its three rings, its blind spot and its neighbours are drawn, with arrows for each rule."></canvas></div>
+      <div class="eyes__stage"><canvas aria-label="A shoal seen from above. One fish is followed: its three rings, its blind spot and its neighbours are drawn, with arrows for each rule."></canvas></div>
       <div class="eyes__side">
         <div class="seg" role="group" aria-label="Speed">
           <button type="button" data-speed="0">Pause</button>
           <button type="button" data-speed="0.3" aria-pressed="true">Slow</button>
           <button type="button" data-speed="1">Normal</button>
         </div>
-        <button type="button" class="eyes__another">Follow another bird</button>
+        <button type="button" class="eyes__another">Follow another fish</button>
         <dl class="eyes__read">
           <div><dt><i class="k k--repel"></i>Too close</dt><dd data-n="repel">0</dd></div>
           <div><dt><i class="k k--match"></i>To match</dt><dd data-n="match">0</dd></div>
@@ -95,15 +95,24 @@ export function mountBirdEyes(host) {
   }
   let placed = [];
 
+  // a small fish seen from above: a pointed oval body and a forked tail
   function bird(x, y, hx, hy, size, colour) {
-    const sx = hy, sy = hx; // perpendicular on screen (y flipped)
+    g.save();
+    g.translate(x, y);
+    g.rotate(Math.atan2(-hy, hx));
     g.fillStyle = colour;
     g.beginPath();
-    g.moveTo(x + hx * size, y - hy * size);
-    g.lineTo(x - hx * size * 0.7 + sx * size * 0.55, y + hy * size * 0.7 + sy * size * 0.55);
-    g.lineTo(x - hx * size * 0.3, y + hy * size * 0.3);
-    g.lineTo(x - hx * size * 0.7 - sx * size * 0.55, y + hy * size * 0.7 - sy * size * 0.55);
+    g.moveTo(size * 1.05, 0);
+    g.quadraticCurveTo(size * 0.35, -size * 0.42, -size * 0.55, 0);
+    g.quadraticCurveTo(size * 0.35, size * 0.42, size * 1.05, 0);
+    g.fill();
+    g.beginPath();
+    g.moveTo(-size * 0.45, 0);
+    g.lineTo(-size * 1.05, -size * 0.4);
+    g.lineTo(-size * 0.85, 0);
+    g.lineTo(-size * 1.05, size * 0.4);
     g.closePath(); g.fill();
+    g.restore();
   }
 
   let dpr = 1;

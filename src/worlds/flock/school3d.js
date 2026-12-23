@@ -1,7 +1,9 @@
-// A murmuration for Issue 2's cover: a 3D flock in which each bird follows
-// its 7 nearest neighbours (the topological rule measured in starlings by
-// Ballerini et al. 2008), circling over a roost the way real murmurations do
-// (after Hemelrijk & Hildenbrandt's StarDisplay, much simplified).
+// A shoal for Issue 2's cover: a 3D school in which each fish follows its 7
+// nearest neighbours (a topological rule, first measured in starlings by
+// Ballerini et al. 2008), holding station around a home point the way a
+// sardine shoal holds around a reef (the roost rule of Hemelrijk &
+// Hildenbrandt's StarDisplay, much simplified). Fish that see the predator
+// dart away faster than they normally swim (flash expansion).
 // No drawing code.
 //
 // Units: body lengths (BL) and seconds. Axes: x across, y up, z towards the viewer.
@@ -17,7 +19,7 @@
 
 import { RNG } from '../../utils/random.js';
 
-export const MURMUR_DEFAULTS = Object.freeze({
+export const SCHOOL_DEFAULTS = Object.freeze({
   count: 1200,
   refresh: 3,      // look for new neighbours every this many steps (they change slowly)
   k: 7,            // topological neighbours
@@ -29,10 +31,11 @@ export const MURMUR_DEFAULTS = Object.freeze({
   wRoostY: 1.2,    // pull towards the altitude the flock likes
   wBank: 8,        // how strongly turning more (or less) than the flock makes a bird climb (or dip)
   roostY: 0,
-  roostWander: 7,  // the roost point drifts this far, slowly
+  roostWander: 4,  // the roost point drifts this far, slowly
   noise: 6,
   vMin: 9,
   vMax: 14,
+  vEscape: 24,     // a fish fleeing the predator may swim this fast
   dt: 1 / 30,
   fear: 5,
   wFear: 120,
@@ -41,9 +44,9 @@ export const MURMUR_DEFAULTS = Object.freeze({
 const CELL = 3;
 const key = (ix, iy, iz) => ((ix + 2048) * 4096 + (iy + 2048)) * 4096 + (iz + 2048);
 
-export class Murmuration {
+export class School3D {
   constructor(params = {}, seed = 1) {
-    this.p = { ...MURMUR_DEFAULTS, ...params };
+    this.p = { ...SCHOOL_DEFAULTS, ...params };
     this.seed = seed >>> 0;
     this.rng = new RNG(this.seed);
     this.time = 0;
@@ -70,7 +73,7 @@ export class Murmuration {
   reseed(seed) { this.rng = new RNG(seed >>> 0); }
 
   clone() {
-    const c = Object.create(Murmuration.prototype);
+    const c = Object.create(School3D.prototype);
     c.p = { ...this.p };
     c.seed = this.seed;
     c.rng = new RNG(this.seed);
@@ -202,7 +205,7 @@ export class Murmuration {
     for (let i = 0; i < n; i++) {
       let vx = this.vx[i] + ax[i] * dt, vy = this.vy[i] + ay[i] * dt, vz = this.vz[i] + az[i] * dt;
       const s = Math.hypot(vx, vy, vz) || 1;
-      const t = Math.min(P.vMax, Math.max(P.vMin, s)) / s;
+      const t = Math.min(this.alarm[i] === 1 ? P.vEscape : P.vMax, Math.max(P.vMin, s)) / s;
       vx *= t; vy *= t; vz *= t;
       this.vx[i] = vx; this.vy[i] = vy; this.vz[i] = vz;
       this.x[i] += vx * dt; this.y[i] += vy * dt; this.z[i] += vz * dt;

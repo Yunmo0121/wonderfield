@@ -346,7 +346,7 @@ function renderJournal() {
 renderWordmarks();
 createMenu({
   base: '../../',
-  current: 'flocks',
+  current: 'shoals',
   sections: [
     ['#ms-title', 'Challenge · Make a Shape'],
     ['../../synchrony/tipping-point/index.html', 'Issue 1 challenge · The Tipping Point'],

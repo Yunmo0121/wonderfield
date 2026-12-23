@@ -1,19 +1,19 @@
-// Wonderfield · Issue 2 · Flocks. The cover: you are the falcon.
+// Wonderfield · Issue 2 · Shoals. The cover: you are the shark.
 //
-// A murmuration of 400 birds flies over a dusk sky. Birds within the falcon's
+// A shoal of 1,200 fish holds station in open water. Fish within the shark's
 // reach flee it; everyone else only follows neighbours. To show how far the
-// news travels, a shadow flock flies alongside: an exact copy made the moment
-// the falcon arrives, sharing the same random jostling but never seeing the
-// falcon. A bird whose heading differs from its twin's by more than 30° is
-// "flying differently because of the falcon". Nothing here is guessed.
+// news travels, a shadow shoal swims alongside: an exact copy made the moment
+// the shark arrives, sharing the same random jostling but never seeing the
+// shark. A fish whose heading differs from its twin's by more than 30° is
+// "swimming differently because of the shark". Nothing here is guessed.
 
 import '@fontsource-variable/newsreader/opsz.css';
 import '@fontsource-variable/newsreader/opsz-italic.css';
 import '@fontsource-variable/instrument-sans/index.css';
 import './style.css';
 
-import { Murmuration } from './worlds/flock/murmuration.js';
-import { MurmurView } from './worlds/flock/murmurView.js';
+import { School3D } from './worlds/flock/school3d.js';
+import { ShoalView } from './worlds/flock/shoalView.js';
 import { randomSeed } from './utils/random.js';
 import { prefersReducedMotion } from './utils/helpers.js';
 import { renderWordmarks } from './ui/wordmark.js';
@@ -28,7 +28,7 @@ const reduced = prefersReducedMotion();
 export const COVER = Object.freeze({ count: 1200 });
 const DIFFER = Math.PI / 6; // 30°
 
-const flock = new Murmuration(COVER, randomSeed());
+const flock = new School3D(COVER, randomSeed());
 flock.run(12); // let it find its shape before anyone sees it
 
 let shadow = null;
@@ -38,13 +38,13 @@ const moved = new Uint8Array(COVER.count);
 let pass = { saw: 0, moved: 0, left: null };
 
 const canvas = $('cover-sky');
-const view = new MurmurView({
+const view = new ShoalView({
   canvas,
-  flock,
+  school: flock,
   speed: () => (reduced ? 0.6 : 1),
   pointer: () => pointer,
-  focus: () => (window.innerWidth > 900 ? { x: 0.68, y: 0.44 } : { x: 0.5, y: 0.36 }),
-  colour: (i) => (saw[i] ? 'rgba(178, 66, 28, 0.9)' : moved[i] ? 'rgba(36, 86, 160, 0.85)' : null),
+  focus: () => (window.innerWidth > 900 ? { x: 0.64, y: 0.42 } : { x: 0.5, y: 0.36 }),
+  colour: (i) => (saw[i] ? 'rgba(255, 138, 101, 0.95)' : moved[i] ? 'rgba(255, 214, 120, 0.9)' : null),
   onStep,
 });
 
@@ -69,13 +69,13 @@ function onStep() {
   // the story, a little behind the numbers
   if (pass.left !== null && flock.time - pass.left > 6) {
     $('cover-caption').textContent = s === 0
-      ? 'The falcon came close, but no bird saw it, so none of them turned.'
-      : `Only ${s} bird${s === 1 ? '' : 's'} ever saw the falcon. ${pass.moved} others changed course anyway, because a neighbour did, and then a neighbour’s neighbour.`;
+      ? 'The shark came close, but no fish saw it, so none of them turned.'
+      : `Only ${s} fish ever saw the shark. ${pass.moved} others changed course anyway, because a neighbour did, and then a neighbour’s neighbour.`;
     if (flock.time - pass.left > 25) { shadow = null; saw.fill(0); moved.fill(0); }
   } else if (pointer && s > 0) {
     $('cover-caption').textContent = m === 0
-      ? `${s} bird${s === 1 ? ' has' : 's have'} seen you. Watch what their neighbours do.`
-      : `${s} bird${s === 1 ? ' has' : 's have'} seen you. ${m} more ${m === 1 ? 'is' : 'are'} already flying differently, and none of those saw you at all.`;
+      ? `${s} fish ${s === 1 ? 'has' : 'have'} seen you. Watch what their neighbours do.`
+      : `${s} fish ${s === 1 ? 'has' : 'have'} seen you. ${m} more ${m === 1 ? 'is' : 'are'} already swimming differently, and none of those saw you at all.`;
   }
 }
 
@@ -116,10 +116,10 @@ canvas.style.touchAction = 'pan-y';
 renderWordmarks();
 createMenu({
   base: '../',
-  current: 'flocks',
+  current: 'shoals',
   sections: [
-    ['#cover', 'The falcon'],
-    ['#one', 'Part one · Follow one bird'],
+    ['#cover', 'The shark'],
+    ['#one', 'Part one · Follow one fish'],
     ['make-a-shape/index.html', 'Challenge · Make a Shape'],
   ],
 });
