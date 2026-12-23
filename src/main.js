@@ -42,7 +42,7 @@ setupReadingRing($('reading-ring'));
 
 // --------------------------------------------------- the cover experiment
 // A forest in which everyone can see everyone and there is no noise, so the
-// dashed line under the sky (Kuramoto's theory) is the right prediction.
+// dashed line under the sky (Kuramoto's theory, for N → ∞) is the one to compare with.
 const coverCanvas = $('cover-sky');
 const coverRect = coverCanvas.getBoundingClientRect();
 const coverWorld = { width: 1.6, height: 1.6 * clamp(coverRect.height / Math.max(1, coverRect.width), 0.4, 1.6) };

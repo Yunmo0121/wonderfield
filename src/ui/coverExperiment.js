@@ -1,9 +1,10 @@
 // The issue's signature experiment, on the cover: "the listening dial".
 //
 // One slider sets the coupling K of a forest of fireflies (global coupling,
-// no noise, so Kuramoto's theory applies exactly). Under the sky a curve
-// records the synchrony r as it happens, with a dashed line showing where the
-// theory says r will settle for the current K.
+// no noise: the case Kuramoto solved). Under the sky a curve records the
+// synchrony r as it happens, with a dashed line showing where the theory says
+// r would settle for infinitely many fireflies. This forest has 120, so r varies
+// from one to the next near K_c, and below K_c it never falls to the theory's 0.
 
 import { fitCanvasToDisplay, fmt } from '../utils/helpers.js';
 import { criticalCouplingGaussian, kuramotoTheoryR } from '../utils/math.js';
