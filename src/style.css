@@ -117,7 +117,7 @@ mark { background: linear-gradient(transparent 56%, var(--mark) 56%); color: inh
   border-radius: 3px;
 }
 .seal--small { font-size: 13px; padding: 6px 4px 4px; }
-.seal--dusk { background: #8fb4e3; }
+.seal--dusk { background: #7cc6c4; }
 .seal--moss { background: #a9cf86; }
 
 .cover__ask { align-self: end; max-width: 48rem; }
@@ -477,7 +477,7 @@ details.maths[open] > summary::after { content: '−'; }
 .cover__home { text-decoration: none; color: inherit; }
 .cover__right { display: flex; align-items: center; gap: 1.2rem; }
 .issue-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--glow); flex: none; }
-.issue-dot--dusk { background: #8fb4e3; }
+.issue-dot--dusk { background: #7cc6c4; }
 .issue-dot--moss { background: #a9cf86; }
 .colophon__all { font: 500 13px/1 var(--sans); color: var(--glow); margin-left: 0.6rem; text-decoration: none; }
 
@@ -724,7 +724,7 @@ body.tp { background: var(--night); color: var(--light); }
 /* ========================================================= MAKE A SHAPE
    Issue 2's challenge: the same page system as The Tipping Point, with the
    issue's dusk colour in place of firefly yellow. */
-body.ms { --glow: #8fb4e3; background: #0d1622; }
+body.ms { --glow: #7cc6c4; background: #04131c; }
 .ms .tp-btn--glow { color: #0d1622; }
 .ms .tp-btn--glow:hover:not(:disabled) { background: #b3cdee; border-color: #b3cdee; }
 .ms-rules li::before { color: var(--glow); }
@@ -786,19 +786,19 @@ body.ms { --glow: #8fb4e3; background: #0d1622; }
 .ms-mini .g-mill { fill: none; }
 
 /* =============================================================== ISSUE 2
-   Flocks: the same cover system as Issue 1, dusk instead of night. */
-body.issue2 { --glow: #8fb4e3; background: #0d1622; color: var(--light); }
-.cover--dusk { background: #5a6b80; cursor: crosshair; }
+   Shoals: the same cover system as Issue 1, under water instead of night. */
+body.issue2 { --glow: #7cc6c4; background: #04131c; color: var(--light); }
+.cover--dusk { background: #0f4258; cursor: crosshair; }
 .cover--dusk::after { background: linear-gradient(180deg, rgba(13, 22, 34, 0.45) 0%, transparent 18%, transparent 66%, rgba(13, 22, 34, 0.55) 86%, rgba(13, 22, 34, 0.8) 100%); }
 .cover--dusk .desk, .cover--dusk .cover__mast { cursor: default; }
 .desk--falcon .desk__hint { font-size: 16px; }
 .desk__legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; font: 400 13.5px/1.3 var(--sans); color: var(--light-2); }
 .sw { display: inline-block; width: 11px; height: 11px; margin-right: 0.45rem; vertical-align: -1px; clip-path: polygon(100% 50%, 0 0, 30% 50%, 0 100%); }
-.sw--saw { background: #d0603a; }
-.sw--moved { background: #2f6db5; box-shadow: 0 0 0 1px rgba(143, 180, 227, 0.5); }
+.sw--saw { background: #ff8a65; }
+.sw--moved { background: #ffd678; }
 .desk__meter--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.desk__r-value--saw { color: #e0784f; }
-.desk__meter--two .desk__r-value:not(.desk__r-value--saw) { color: #8fb4e3; }
+.desk__r-value--saw { color: #ff8a65; }
+.desk__meter--two .desk__r-value:not(.desk__r-value--saw) { color: #ffd678; }
 .issue2-main { max-width: 1320px; margin: 0 auto; padding: clamp(48px, 7vw, 100px) max(4vw, 18px); }
 .soon { max-width: 44rem; font: 400 19px/1.55 var(--serif); color: var(--light-2); }
 .soon__title { font: 400 clamp(36px, 4.4vw, 56px)/1 var(--serif); letter-spacing: -0.02em; color: var(--light); margin: 0.4rem 0 1rem; }

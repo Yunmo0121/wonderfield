@@ -113,3 +113,61 @@ describe('Zone model: explaining one bird', () => {
     expect(turned).toBeCloseTo(expected, 9);
   });
 });
+
+describe('Zone model: the wrap-around box and the rule switches (Part two)', () => {
+  it('nearest() picks the closest copy across the edge', async () => {
+    const { nearest } = await import('../src/worlds/flock/zoneModel.js');
+    expect(nearest(9, 10)).toBeCloseTo(-1, 12);
+    expect(nearest(-9, 10)).toBeCloseTo(1, 12);
+    expect(nearest(3, 10)).toBe(3);
+    expect(nearest(9, 0)).toBe(9); // open plane: unchanged
+  });
+
+  it('keeps every bird inside the box', () => {
+    const f = new ZoneFlock({ count: 60, box: 20, keepApart: false, match: false, stayClose: false }, 2);
+    f.run(60);
+    for (let i = 0; i < 60; i++) {
+      expect(Math.abs(f.x[i])).toBeLessThanOrEqual(10);
+      expect(Math.abs(f.y[i])).toBeLessThanOrEqual(10);
+    }
+  });
+
+  it('sees a neighbour across the edge of the box', () => {
+    const f = new ZoneFlock({ count: 2, box: 20, noise: 0, dOri: 3, dAtt: 9 }, 1);
+    f.x[0] = 9.5; f.y[0] = 0; f.x[1] = -9.5; f.y[1] = 0; // 1 apart through the edge, 19 apart inside
+    f.vx[0] = 0; f.vy[0] = 1; f.vx[1] = 0; f.vy[1] = 1;
+    expect(f.explain(0).zones.match).toEqual([1]);
+  });
+
+  it('with every rule off and no noise, birds fly straight', () => {
+    const f = new ZoneFlock({ count: 30, box: 40, noise: 0, keepApart: false, match: false, stayClose: false }, 3);
+    const before = Array.from(f.vx);
+    f.run(20);
+    // the heading is rebuilt from its angle each step, so compare to rounding error
+    Array.from(f.vx).forEach((v, i) => expect(v).toBeCloseTo(before[i], 10));
+  });
+
+  it('a switched-off rule is ignored but its ring keeps its size', () => {
+    const f = new ZoneFlock({ count: 2, noise: 0, rr: 1, dOri: 3, dAtt: 9, match: false }, 1);
+    f.x[0] = 0; f.y[0] = 0; f.x[1] = 2; f.y[1] = 0; // in the match ring of bird 0
+    f.vx[0] = 1; f.vy[0] = 0; f.vx[1] = 0; f.vy[1] = 1;
+    const e = f.explain(0);
+    expect(e.zones.match).toEqual([]);   // not matched…
+    expect(e.zones.follow).toEqual([]);  // …and not moved into the stay-close ring either
+  });
+
+  it('match alone brings a crowded box to one heading; keep apart prevents overlaps', () => {
+    const matchOnly = new ZoneFlock({ count: 60, box: 60, dOri: 3, dAtt: 9, keepApart: false, stayClose: false }, 1);
+    matchOnly.run(90);
+    expect(matchOnly.order().P).toBeGreaterThan(0.9);
+    const touching = (f) => { let k = 0; for (let i = 0; i < 60; i++) for (let j = 0; j < 60; j++) if (i !== j && Math.hypot(f.x[j] - f.x[i], f.y[j] - f.y[i]) < 0.3) { k++; break; } return k; };
+    const without = new ZoneFlock({ count: 60, box: 60, dOri: 8, dAtt: 9, keepApart: false }, 1);
+    const withIt = new ZoneFlock({ count: 60, box: 60, dOri: 8, dAtt: 9 }, 1);
+    without.run(90); withIt.run(90);
+    expect(touching(without)).toBeGreaterThan(touching(withIt) + 5);
+  });
+
+  it('refuses a spatial grid in a box', () => {
+    expect(() => new ZoneFlock({ box: 20, grid: true })).toThrow();
+  });
+});

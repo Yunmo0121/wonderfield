@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wonderfield · Issue 2 · Shoals</title>
+    <meta name="description" content="Wonderfield, Issue 2, Shoals: how does a shoal turn as one? Be the shark, and watch twelve hundred fish pass the news along." />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  </head>
+  <body class="issue2">
+    <!-- ============================================================ COVER
+         The issue's opening experiment: you are the shark. -->
+    <header class="cover cover--dusk" id="cover">
+      <canvas class="cover__layer" id="cover-sky" role="img" aria-label="A shoal of twelve hundred small fish in open water, lit from the surface. Your pointer is a shark; fish near it dart away, and their neighbours follow."></canvas>
+      <div class="cover__inner">
+        <div class="cover__mast">
+          <a class="cover__home" href="../index.html" aria-label="Wonderfield, back to all issues"><span class="wordmark wordmark--small" data-wordmark></span></a>
+          <div class="cover__right">
+            <p class="cover__issue"><span class="issue-dot issue-dot--dusk" aria-hidden="true"></span><span>Issue 2<br />Shoals</span></p>
+            <button class="menu-btn" type="button" data-open-menu>Contents</button>
+          </div>
+        </div>
+
+        <div class="cover__ask">
+          <h1 class="cover__title">How does a shoal turn as one?</h1>
+          <p class="cover__caption" id="cover-caption" aria-live="polite">Twelve hundred fish, and nobody in charge. Each one watches only the seven nearest to it.</p>
+        </div>
+
+        <div class="desk desk--falcon">
+          <div class="desk__dial">
+            <p class="desk__hint" id="cover-hint">Start here. Move your pointer into the water: you are the shark.</p>
+            <p class="desk__legend">
+              <span><i class="sw sw--saw"></i>saw the shark</span>
+              <span><i class="sw sw--moved"></i>swimming differently because of it</span>
+            </p>
+          </div>
+          <div class="desk__meter desk__meter--two">
+            <p class="desk__r"><span class="desk__r-value desk__r-value--saw" id="cover-saw">0</span><span class="desk__r-label">fish that saw<br />the shark</span></p>
+            <p class="desk__r"><span class="desk__r-value" id="cover-moved">0</span><span class="desk__r-label">fish swimming differently<br />than they would have</span></p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="bar" aria-label="This issue">
+      <a class="bar__brand" href="../index.html"><span class="bar__name">Wonderfield</span></a>
+      <div class="bar__links">
+        <a href="#cover">The shark</a>
+        <a href="#one">Follow one fish</a>
+        <a href="make-a-shape/index.html">Challenge · Make a Shape</a>
+      </div>
+      <div class="bar__tools">
+        <button class="menu-btn menu-btn--bar" type="button" data-open-menu>Contents</button>
+      </div>
+    </nav>
+
+    <main class="issue2-paper">
+      <article class="feature" id="story">
+        <header class="feature__head">
+          <p class="part__n">Issue 2 · Shoals</p>
+          <h2 class="feature__title">Rules of the shoal</h2>
+          <p class="feature__dek">No fish can see the whole shoal, and none of them is in charge. Each one follows a few simple rules about its nearest neighbours. This is the story of how that is enough.</p>
+        </header>
+
+        <div class="prose">
+          <p class="dropcap">In open water, small fish such as sardines, herring and anchovies gather in their thousands. Seen from below they are a single shape: a cloud that stretches into a ribbon, closes into a ball, and turns all at once. As it turns, a flash of silver runs through it, because each fish’s side is a mirror, and for a moment hundreds of mirrors face the light together. Then the flash passes and the shoal goes dark again, every fish now heading straight towards you or away.</p>
+
+          <aside class="side">Biologists use two words. A <i>shoal</i> is any group of fish that stays together; a <i>school</i> is a shoal swimming in step, all heading the same way. Part three measures the difference with one number.</aside>
+
+          <p>What makes it hard to believe is how fast it turns. When a predator strikes, a school can burst outwards in a fraction of a second, or split around the attacker and close up again behind it. No message could travel from one end of the shoal to the other that quickly by being passed along deliberately. On the cover, the shark showed the same thing: only a few fish ever saw it, and many more changed course. So what is each fish actually doing?</p>
+
+          <!-- ------------------------------------------------ PART ONE -->
+          <header class="part" id="one">
+            <span class="part__dot" aria-hidden="true"></span>
+            <div><p class="part__n">Part one</p><h3>Follow one fish</h3></div>
+          </header>
+
+          <p>Start with one fish and ask what it needs to know. Not its scales or its size: only where it is and which way it is swimming. Which way it is swimming is a <mark>direction</mark>, and mathematicians draw a direction as an arrow of length one, a <mark>unit vector</mark>. A fish’s whole state is a position and one such arrow.</p>
+
+          <p>Next, what does it pay attention to? Not the shoal. A fish deep inside a shoal sees only a crowd of nearby bodies, and feels the water they push through the <mark>lateral line</mark>, a row of pressure sensors along its side. So give it three rings, one inside the other, and one rule for each:</p>
+        </div>
+
+        <ol class="rules">
+          <li><b style="color: var(--c-repel)">Keep apart.</b> Any fish inside the smallest ring is too close: turn away from it. This rule overrides the other two, because colliding is the one mistake that matters.</li>
+          <li><b style="color: var(--c-match)">Match.</b> Fish in the middle ring are close enough to copy: turn to swim the way they are swimming.</li>
+          <li><b style="color: var(--c-follow)">Stay close.</b> Fish in the outer ring are drifting away: turn towards them.</li>
+        </ol>
+
+        <figure class="figure" id="fig-1">
+          <div class="figure__body" id="figure-eyes"></div>
+          <figcaption><b>Figure 1.</b> Through a fish’s eyes. Forty fish in slow motion, seen from above; the camera follows one of them. Its three rings are dashed, its blind spot behind it is shaded, and every other fish is coloured by the rule it triggers. The arrows show each rule’s pull and, in black, the direction the fish wants. Click any fish to follow it instead.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <p>Watch the black arrow in Figure 1. It is never the fish’s own decision in any grand sense: it is just the rules’ arrows added up. When a neighbour comes too close the red arrow appears and the black one swings to match it, whatever the others say.</p>
+
+          <p>Two more details make the rules a little more like a real fish. A fish cannot see straight behind itself, so fish in the shaded wedge are ignored. And a fish cannot turn on the spot: in each tenth of a second it can only turn a few degrees, so a big change of mind becomes a gradual curve. That limit turns out to matter a great deal. It is part of why a shoal can form a ring in Make a Shape, the slowly turning wheel that divers call a torus, and part of why a turn travels through a shoal as a wave rather than happening everywhere at once.</p>
+
+          <aside class="side">These are Iain Couzin’s rules, from a 2002 paper on how fish schools and bird flocks form. Craig Reynolds wrote a version of them in 1987 to animate flocks for film, and called his creatures boids.</aside>
+
+          <details class="maths">
+            <summary><span class="maths__label">The mathematics</span> Unit vectors, three rings and one turn</summary>
+            <div class="maths__body">
+              <p>Fish <span data-tex="i"></span> sits at position <span data-tex="\mathbf{c}_i"></span> and swims in direction <span data-tex="\hat{\mathbf{v}}_i"></span>. The hat means length one, so the direction is just an angle <span data-tex="\theta_i"></span>:</p>
+              <div class="eq" data-tex-display="\hat{\mathbf{v}}_i = (\cos\theta_i,\ \sin\theta_i), \qquad |\hat{\mathbf{v}}_i| = 1"></div>
+              <p>To any other fish <span data-tex="j"></span> it has a distance <span data-tex="d_{ij} = |\mathbf{c}_j - \mathbf{c}_i|"></span> and a unit vector pointing at it, <span data-tex="\hat{\mathbf{r}}_{ij} = (\mathbf{c}_j - \mathbf{c}_i)/d_{ij}"></span>. The rings have radii <span data-tex="r_r"></span>, <span data-tex="r_r + \Delta_o"></span> and <span data-tex="r_r + \Delta_o + \Delta_a"></span>. If any fish is inside the first, the fish wants to go</p>
+              <div class="eq" data-tex-display="\mathbf{d}_i = -\sum_{j:\ d_{ij} < r_r} \hat{\mathbf{r}}_{ij}"></div>
+              <p>Otherwise it adds the headings of the fish it can see in the middle ring, and the directions towards the fish it can see in the outer ring,</p>
+              <div class="eq" data-tex-display="\mathbf{d}_o = \sum_{j \in \text{match}} \hat{\mathbf{v}}_j, \qquad \mathbf{d}_a = \sum_{j \in \text{stay close}} \hat{\mathbf{r}}_{ij}, \qquad \mathbf{d}_i = \frac{\mathbf{d}_o}{|\mathbf{d}_o|} + \frac{\mathbf{d}_a}{|\mathbf{d}_a|}"></div>
+              <p>“Can see” means outside the blind wedge behind it: fish <span data-tex="j"></span> is ignored when the angle between <span data-tex="\hat{\mathbf{v}}_i"></span> and <span data-tex="\hat{\mathbf{r}}_{ij}"></span> is more than 135°. Finally the fish turns towards <span data-tex="\mathbf{d}_i"></span>, but by no more than <span data-tex="\theta_{\max}\,\Delta t"></span>, plus a little random noise <span data-tex="\xi"></span>, and moves on at constant speed <span data-tex="s"></span>:</p>
+              <div class="eq" data-tex-display="\theta_i \leftarrow \theta_i + \operatorname{clamp}\big(\angle(\hat{\mathbf{v}}_i, \mathbf{d}_i),\ \pm\theta_{\max}\Delta t\big) + \xi"></div>
+              <div class="eq" data-tex-display="\mathbf{c}_i \leftarrow \mathbf{c}_i + s\,\hat{\mathbf{v}}_i\,\Delta t"></div>
+              <p>In Figure 1, <span data-tex="r_r = 1"></span> body length, <span data-tex="\Delta_o = 3"></span>, <span data-tex="\Delta_a = 9"></span>, <span data-tex="s = 3"></span> body lengths a second and <span data-tex="\theta_{\max} = 40^\circ"></span> a second, with <span data-tex="\Delta t = 0.1"></span> s.</p>
+            </div>
+          </details>
+        </div>
+
+        <section class="soon soon--paper" aria-labelledby="soon-title">
+          <p class="part__n">Coming next</p>
+          <h3 id="soon-title" class="soon__title">Part two: build your own shoal</h3>
+          <p>Switch the three rules on one at a time and see what each one does alone. Until then, try the rules for yourself in the challenge: <a href="make-a-shape/index.html">Make a Shape</a>.</p>
+        </section>
+      </article>
+    </main>
+
+    <footer class="tp-foot">
+      <p>On the cover: 1,200 fish swimming in three dimensions, holding station around a point in open water. Each follows its seven nearest neighbours and keeps a body length or so of space; fish that see the shark dart away at up to twice their cruising speed. Following a fixed number of nearest neighbours is a rule first measured in starlings (Ballerini et al., 2008); studies of golden shiners suggest that fish respond to the neighbours they can actually see (Strandburg-Peshkin et al., 2013), which in a dense shoal is a similar handful. The rest of the issue uses a simpler two-dimensional model to explain the rules. A second, invisible shoal swims alongside with exactly the same random jostling but no shark; a fish counts as “swimming differently” when its heading differs from its twin’s by more than 30°.</p>
+    </footer>
+
+    <script type="module" src="../src/shoals.js"></script>
+  </body>
+</html>
