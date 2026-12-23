@@ -19,5 +19,8 @@ document.getElementById('issues-grid').innerHTML = ISSUES.map((i) => {
     <p class="entry__topic">${i.title}: ${i.topic.charAt(0).toLowerCase()}${i.topic.slice(1)}</p>
     <p class="entry__maths">${i.maths}</p>
     ${open ? '<span class="entry__go">Read the issue</span>' : ''}`;
+  if (!open && i.preview) {
+    return `<li class="entry entry--later entry--preview" style="--c:${i.colour}">${body}<a class="entry__go entry__preview" href="${i.preview}">Open the issue so far</a></li>`;
+  }
   return `<li class="entry ${open ? 'entry--open' : 'entry--later'}" style="--c:${i.colour}">${open ? `<a href="${i.href}">${body}</a>` : body}</li>`;
 }).join('');

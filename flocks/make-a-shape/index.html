@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Make a Shape · Wonderfield · Issue 2 preview</title>
+    <meta name="description" content="A challenge from Wonderfield, Issue 2: give a hundred birds three local rules and make the flock swarm, circle and school. Then find out what the rules alone cannot decide." />
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  </head>
+  <body class="tp ms">
+    <header class="tp-mast">
+      <a class="cover__home" href="../../index.html" aria-label="Wonderfield, all issues"><span class="wordmark wordmark--small" data-wordmark></span></a>
+      <div class="cover__right">
+        <span class="tp-back"><span class="issue-dot issue-dot--dusk" aria-hidden="true"></span><span>Issue 2 · Flocks<br />preview</span></span>
+        <button class="menu-btn" type="button" data-open-menu>Contents</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="tp-brief" aria-labelledby="ms-title">
+        <p class="tp-kicker">A challenge from Issue 2</p>
+        <h1 id="ms-title" class="tp-title">Make a Shape</h1>
+        <p class="tp-dek">A hundred birds, three rules, no leader. You never steer a bird. You only decide how far each rule reaches, and the flock does the rest.</p>
+        <ol class="tp-how ms-rules">
+          <li><b>Keep apart.</b> Turn away from any bird closer than one body length. This rule always wins.</li>
+          <li><b>Match.</b> Turn to fly the way the birds in the next ring are flying. Its width is your first dial, Δo.</li>
+          <li><b>Stay close.</b> Turn towards the birds in the ring beyond. Its width is your second dial, Δa.</li>
+          <li><b>Read.</b> When the flock has settled, take a reading. A swarm, a ring and a school each earn a stamp.</li>
+        </ol>
+      </section>
+
+      <section class="tp-desk ms-desk" aria-label="The challenge">
+        <div class="ms-fields" id="ms-fields"></div>
+
+        <aside class="tp-book" aria-labelledby="ms-book-title">
+          <div class="tp-book__head">
+            <h2 id="ms-book-title">Field journal</h2>
+            <p class="tp-book__meta" id="ms-meta">Stage 1 · three shapes</p>
+          </div>
+
+          <div class="ms-map" id="ms-map"></div>
+          <p class="ms-map__read" id="ms-map-read" aria-live="off"></p>
+
+          <div class="ms-stamps" id="ms-stamps"></div>
+
+          <div class="ms-stage2" id="ms-stage2" hidden>
+            <h3>Two flocks, one recipe</h3>
+            <p>Make one flock circle and the other school, <b>with the same rules</b>: both dials within half a body length of the other flock’s. Take a reading of each.</p>
+            <p class="ms-nudge" id="ms-nudge" hidden>Same rules, same shape again. Watch what a flock that is already schooling does when you narrow its rules.</p>
+            <button class="tp-link" type="button" id="ms-finish">Close this page for now</button>
+          </div>
+
+          <div class="tp-end" id="ms-end" hidden>
+            <h3 class="tp-end__title" id="ms-end-title">Same rules, two shapes</h3>
+            <p id="ms-end-text"></p>
+            <div class="tp-end__row">
+              <button class="tp-btn tp-btn--ink" type="button" id="ms-again">Start a new page</button>
+            </div>
+          </div>
+
+          <div class="tp-notes">
+            <h3 class="tp-notes__title">Field notes <span id="ms-notes-count">0 of 5</span></h3>
+            <ol class="tp-notes__list" id="ms-notes"></ol>
+          </div>
+        </aside>
+      </section>
+
+      <section class="tp-journal" id="ms-journal" aria-labelledby="ms-journal-title" hidden>
+        <h2 id="ms-journal-title">Earlier pages</h2>
+        <ol class="tp-pages" id="ms-pages"></ol>
+      </section>
+      <p class="visually-hidden" id="ms-announce" aria-live="polite"></p>
+    </main>
+
+    <footer class="tp-foot">
+      <p>The birds follow Iain Couzin’s zone model (2002), in two dimensions: 100 birds, speed 3 body lengths a second, turning at most 40° a second, a 270° field of view and a little noise. Issue 2 is in preparation; this challenge is its first piece. Your journal is kept on this device only.</p>
+    </footer>
+
+    <script type="module" src="../../src/challenges/makeAShape.js"></script>
+  </body>
+</html>
