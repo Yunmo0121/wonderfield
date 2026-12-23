@@ -40,19 +40,6 @@ describe('Firefly simulation', () => {
     expect(snapshot(a)).toEqual(snapshot(b));
   });
 
-  it('does not depend on frame rate (fixed time step)', () => {
-    const a = new Simulation(params({ speed: 1 }), 3);
-    const b = new Simulation(params({ speed: 1 }), 3);
-    for (let i = 0; i < 300; i++) a.advance(1 / 30); // 30 fps for 10 s
-    for (let i = 0; i < 1440; i++) b.advance(1 / 144); // 144 fps for 10 s
-    expect(Math.abs(a.stepCount - b.stepCount)).toBeLessThanOrEqual(1);
-    const n = Math.min(a.stepCount, b.stepCount);
-    const c = new Simulation(params(), 3);
-    const d = new Simulation(params(), 3);
-    for (let i = 0; i < n; i++) { c.step(); d.step(); }
-    expect(snapshot(c)).toEqual(snapshot(d));
-  });
-
   it('simulation speed changes how fast time passes, not the result', () => {
     const slow = new Simulation(params({ speed: 1 }), 11);
     const fast = new Simulation(params({ speed: 4 }), 11);
@@ -96,6 +83,44 @@ describe('Firefly simulation', () => {
     const tail = sim.history.slice(-100).map((h) => h.r);
     const mean = tail.reduce((a, b) => a + b, 0) / tail.length;
     expect(mean).toBeLessThan(0.2);
+  });
+});
+
+/** Everything a run has accumulated, including where the random stream has got to. */
+const fullState = (sim) => ({
+  fireflies: sim.fireflies.map(({ x, y, heading, theta, meanFreq }) => ({ x, y, heading, theta, meanFreq })),
+  time: sim.time,
+  flashes: sim.flashes,
+  history: sim.history,
+  nextRandom: sim.rng.next(),
+});
+
+describe('frame rate independence of advance()', () => {
+  // Frame lengths are whole ticks of 1/720 s and a step is 12 ticks, so the
+  // number of steps due after any frame is known exactly, in integers.
+  const TICK = 1 / 720;
+  const TICKS_PER_STEP = 12;
+  const STEPS = 600; // 10 s
+
+  it.each([
+    ['30 fps', [24]],
+    ['60 fps', [12]],
+    ['144 fps', [5]],
+    ['uneven frames, 20 to 144 fps', [5, 36, 12, 24, 8, 5, 30]],
+  ])('%s: takes every step on time and matches direct stepping exactly', (_, frames) => {
+    const framed = new Simulation(params(), 3);
+    let ticks = 0;
+    for (let i = 0; ticks < STEPS * TICKS_PER_STEP; i++) {
+      const frame = frames[i % frames.length];
+      framed.advance(frame * TICK);
+      ticks += frame;
+      expect(framed.stepCount, `steps after frame ${i + 1}`).toBe(Math.floor(ticks / TICKS_PER_STEP));
+    }
+    expect(framed.stepCount).toBe(STEPS);
+
+    const direct = new Simulation(params(), 3);
+    for (let i = 0; i < STEPS; i++) direct.step();
+    expect(fullState(framed)).toEqual(fullState(direct));
   });
 });
 
