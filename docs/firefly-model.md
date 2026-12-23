@@ -98,7 +98,7 @@ coupling is all-to-all.
 
 ## 6. Checked three ways
 
-**Unit tests** (`npm test`, 41 tests)
+**Unit tests** (`npm test`, 44 tests)
 
 | Test | What it checks |
 |---|---|
@@ -110,6 +110,7 @@ coupling is all-to-all.
 | Speed 1× vs 4× | identical state at equal simulated time |
 | Mean-field vs brute force | agree to 1e-12 |
 | Local (R ≈ world) vs global | agree to 1e-12 |
+| Local (R = 0.35), five hand-placed fireflies | coupling equals values worked out by hand; one step moves each phase by (ωᵢ + K cᵢ) Δt, also across 2π |
 | K = 2, global | r > 0.95 after 30 s |
 | K = 0.3 K_c, N = 400 | mean r < 0.2 |
 | Theory curve | zero below K_c, continuous at K_c, → 1 for large K |
