@@ -11,6 +11,9 @@ export default defineConfig({
       input: {
         home: resolve(__dirname, 'index.html'),
         synchrony: resolve(__dirname, 'synchrony/index.html'),
+        tipping: resolve(__dirname, 'synchrony/tipping-point/index.html'),
+        shoals: resolve(__dirname, 'shoals/index.html'),
+        shapes: resolve(__dirname, 'shoals/make-a-shape/index.html'),
       },
     },
   },

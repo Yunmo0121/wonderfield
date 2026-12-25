@@ -193,6 +193,7 @@ createMenu({
     ['#one', 'Part one · The rhythm of one firefly'],
     ['#two', 'Part two · When fireflies interact'],
     ['#lab', 'The laboratory'],
+    ['tipping-point/index.html', 'Challenge · The Tipping Point'],
     ['#three', 'Part three · Measuring collective order'],
     ['#why', 'Why it works, and when it fails'],
     ['#limits', 'What the model leaves out'],

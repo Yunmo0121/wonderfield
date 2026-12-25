@@ -17,17 +17,18 @@ export const ISSUES = [
     status: 'open',
   },
   {
-    id: 'flocks',
+    id: 'shoals',
     number: 2,
-    title: 'Flocks',
-    question: 'How does a murmuration turn as one?',
-    topic: 'Starlings, and order in motion',
+    title: 'Shoals',
+    question: 'How does a shoal turn as one?',
+    topic: 'Fish, and order in motion',
     phenomenon: 'Order without a leader, in motion',
-    experiment: 'Steer a flock of starlings',
-    maths: 'Vectors, the Boids rules, alignment and the Vicsek model',
-    colour: '#8fb4e3',
-    ground: '#11162f',
-    status: 'In preparation',
+    experiment: 'Make a shape: three rules, a hundred fish',
+    maths: 'Vectors, Couzin’s zone model, order parameters, collective memory',
+    colour: '#7cc6c4',
+    ground: '#0b2230',
+    status: 'Being written',
+    preview: 'shoals/index.html',
   },
   {
     id: 'life',
@@ -55,14 +56,14 @@ export function issueArt(issue) {
     body = `<circle cx="160" cy="100" r="62" fill="none" stroke="#f3efe4" stroke-opacity=".35"/>`
       + angles.map((a, k) => `<circle cx="${(160 + 62 * Math.cos(a)).toFixed(1)}" cy="${(100 - 62 * Math.sin(a)).toFixed(1)}" r="${k < 9 ? 4 : 3}" fill="${c}" opacity="${k < 9 ? 1 : 0.45}"/>`).join('')
       + `<line x1="160" y1="100" x2="${(160 + 46 * Math.cos(0.66)).toFixed(1)}" y2="${(100 - 46 * Math.sin(0.66)).toFixed(1)}" stroke="#f3efe4" stroke-width="1.5"/><circle cx="160" cy="100" r="2" fill="#f3efe4"/>`;
-  } else if (issue.id === 'flocks') {
-    let k = 0;
-    for (let i = 0; i < 26; i++) {
-      const t = i / 25;
-      const x = 30 + 260 * t;
-      const y = 120 - 70 * Math.sin(Math.PI * t) + 12 * Math.sin(9 * t + (k += 1));
-      const a = Math.atan2(-70 * Math.PI * Math.cos(Math.PI * t), 260) * 180 / Math.PI;
-      body += `<path d="M-7 -4 L6 0 L-7 4 L-4 0Z" fill="${c}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)})"/>`;
+  } else if (issue.id === 'shoals') {
+    // a mill: fish circling an empty middle, the shape from Make a Shape
+    for (let i = 0; i < 30; i++) {
+      const a = (i / 30) * Math.PI * 2;
+      const r = 56 + 14 * Math.sin(i * 2.3);
+      const x = 160 + r * Math.cos(a), y = 100 + 0.62 * r * Math.sin(a);
+      const h = (Math.atan2(0.62 * Math.cos(a), -Math.sin(a)) * 180) / Math.PI; // swimming round, anticlockwise
+      body += `<path d="M7 0 C3 -3 -4 -3 -6 0 L-10 -3 L-9 0 L-10 3 L-6 0 C-4 3 3 3 7 0Z" fill="${c}" opacity="${(0.55 + 0.45 * Math.abs(Math.sin(a))).toFixed(2)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${h.toFixed(1)})"/>`;
     }
   } else if (issue.id === 'life') {
     const live = new Set(['5,2', '6,3', '4,4', '5,4', '6,4', '12,6', '13,6', '14,6', '17,2', '18,2', '17,3', '18,3', '9,8', '10,8', '10,9', '9,10']);
