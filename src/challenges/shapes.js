@@ -161,7 +161,7 @@ export const SHAPE_NOTES = [
     title: 'The ring has no centre',
     link: null,
     find: (h) => h.find((x) => x.shape === 'mill'),
-    text: (x) => `With an orientation zone of ${f1(x.dOri)} the shoal turned into a ring, M = ${x.M.toFixed(2)}. Nothing sits at the middle and no fish is steering round it: each one is only chasing the fish just ahead, which are chasing the fish ahead of them. Real schools do the same, and divers call it a torus or a bait ball.`,
+    text: (x) => `With an orientation zone of ${f1(x.dOri)} the shoal turned into a ring, M = ${x.M.toFixed(2)}. Nothing sits at the middle and no fish is steering round it: each one is only chasing the fish just ahead, which are chasing the fish ahead of them. Real fish schools do the same; biologists call it milling, and modellers call the ring a torus.`,
   },
   {
     id: 'split',

@@ -33,3 +33,11 @@ for (const [name, rules] of COMBOS) {
     pct(mean('largest')).padStart(8),
   );
 }
+
+// Part three's teaser: all three rules on, only the match ring's width changes.
+console.log(`\nall three rules, ${seeds} seeds, 120 s: how many end schooling (P > 0.8)?`);
+for (const dOri of [1, 3, 6, 10, 14]) {
+  const Ps = [];
+  for (let s = 1; s <= seeds; s++) { const f = new ZoneFlock({ ...BOX, dOri }, s); f.run(120); Ps.push(measure(f).P); }
+  console.log(`  Δo ${String(dOri).padStart(2)}: ${Ps.filter((p) => p > 0.8).length} of ${seeds}   (P: ${Ps.map((p) => p.toFixed(2)).join(' ')})`);
+}

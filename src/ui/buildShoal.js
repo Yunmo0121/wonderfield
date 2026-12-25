@@ -25,13 +25,13 @@ const RULES = [
 // What each combination does, from the ten-seed table. Key: keepApart, match, stayClose as 0/1.
 export const SAYS = {
   '000': 'No rules. Each fish swims on alone, nudged only by noise. They spread evenly through the box and point every which way: sixty random arrows agree this little by chance alone.',
-  '100': 'Keep apart, on its own, changes almost nothing. In an evenly spread crowd fish seldom come within a body length of each other, so the rule hardly ever fires.',
-  '010': 'Match, on its own. Within a minute or two nearly every fish swims the same way. Nothing pulls them together, yet loose groups form: two fish side by side at the same speed never drift apart, so every chance meeting lasts. Nothing keeps them apart either, and now and then one swims straight through another.',
-  '001': 'Stay close, on its own. Fish gather into clumps, but no clump agrees on a direction, so each is a churning knot. With nothing to keep them apart, fish pile on top of one another.',
+  '100': 'Keep apart, on its own, changes almost nothing. In an evenly spread crowd fish seldom come within a body length of each other, so at any moment it is steering only about one fish in twenty.',
+  '010': 'Match, on its own. Within a minute or two nearly every fish swims the same way. Nothing pulls them together, yet loose groups form: two fish that meet heading the same way drift apart only slowly, so chance meetings last. Nothing keeps them apart either, and now and then one swims straight through another.',
+  '001': 'Stay close, on its own. Fish gather into clumps, but no clump agrees on a direction, so each is a churning knot. With nothing to keep them apart, some fish end up on top of others.',
   '110': 'Keep apart and match: a school. Nearly every fish heads the same way, nobody overlaps, and the spacing evens out.',
-  '101': 'Keep apart and stay close: a swarm. Fish hold together in small groups with room between them, but mill about with no shared direction.',
+  '101': 'Keep apart and stay close: a swarm. Fish hold together in small groups with room between them, but wander with no shared direction.',
   '011': 'Match and stay close, with nothing to keep them apart. The pull together usually wins: fish crowd into tight clumps that rarely agree on a direction.',
-  '111': 'All three rules. Groups that hold together and keep their spacing. With these ring sizes they sometimes swim in step and sometimes only mill about; run it twice and you may see both.',
+  '111': 'All three rules. Groups that hold together and keep their spacing. With these ring sizes they sometimes swim in step and sometimes only drift about together; scatter them and run it again, and you may see both.',
 };
 export const keyOf = (r) => `${+r.keepApart}${+r.match}${+r.stayClose}`;
 
