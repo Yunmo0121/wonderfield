@@ -65,7 +65,7 @@
         <div class="prose">
           <p class="dropcap">In open water, small fish such as sardines, herring and anchovies gather in their thousands. Seen from below they are a single shape: a cloud that stretches into a ribbon, closes into a ball, and turns all at once. As it turns, a flash of silver runs through it, because each fish’s side is a mirror, and for a moment hundreds of mirrors face the light together. Then the flash passes and the shoal goes dark again, every fish now heading straight towards you or away.</p>
 
-          <aside class="side">Biologists use two words. A <i>shoal</i> is any group of fish that stays together; a <i>school</i> is a shoal swimming in step, all heading the same way. Part three measures the difference with one number.</aside>
+          <aside class="side">Biologists use two words. A <i>shoal</i> is any group of fish that stays together; a <i>school</i> is a shoal swimming in step, all heading the same way. Part two measures the difference with one number.</aside>
 
           <p>What makes it hard to believe is how fast it turns. When a predator strikes, a school can burst outwards in a fraction of a second, or split around the attacker and close up again behind it. No message could travel from one end of the shoal to the other that quickly by being passed along deliberately. On the cover, the shark showed the same thing: only a few fish ever saw it, and many more changed course. So what is each fish actually doing?</p>
 
@@ -115,16 +115,78 @@
           </details>
         </div>
 
+        <div class="prose">
+          <!-- ------------------------------------------------ PART TWO -->
+          <header class="part" id="two">
+            <span class="part__dot" aria-hidden="true"></span>
+            <div><p class="part__n">Part two</p><h3>Build your own shoal</h3></div>
+          </header>
+
+          <p>Every fish obeys all three rules at once, so it is hard to tell what any one of them is doing. The way to find out is to take the shoal apart: switch every rule off, then put them back one at a time.</p>
+
+          <p>First the fish need somewhere to swim. In open water a fish with no reason to stay would simply leave, and we would spend the experiment chasing it. So Figure 2 has no walls. A fish that swims out of the right-hand side comes straight back in on the left, and one that leaves at the top comes back at the bottom, as in an old arcade game. Mathematicians call this a box with <mark>periodic boundaries</mark>. The fish never meet an edge, so whatever they do, they do because of each other.</p>
+
+          <p>Second, what it means to switch a rule off. The rings stay exactly the same size. With match switched off, a fish in the middle ring is simply ignored; it is not handed on to the ring outside. That way each switch changes one thing and only one.</p>
+        </div>
+
+        <figure class="figure" id="fig-2">
+          <div class="figure__body" id="figure-build"></div>
+          <figcaption><b>Figure 2.</b> Build your own shoal. Sixty fish in a box 60 body lengths across whose edges wrap round. Switch the rules on and off: a switched-off ring keeps its size and turns faint and dashed. One fish shows its rings; click any other to move them. Fish drawn in red are overlapping a neighbour. The numbers are measured from this shoal as it swims; the words say what happens on average.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <p>Try them in order. Start with <a class="rules-link" href="#fig-2" data-rules="000">no rules at all</a>. The fish spread evenly and point in every direction. The first number, <i>P</i>, measures how much they agree: add up every fish’s direction arrow and divide by the number of fish. If they all swim the same way the arrows line up and <i>P</i> is 1; if they point at random they mostly cancel, and for sixty fish <i>P</i> hovers around 0.13.</p>
+
+          <p>Now <a class="rules-link" href="#fig-2" data-rules="100">keep apart on its own</a>. Almost nothing happens: in an evenly spread crowd, fish seldom come within a body length of each other, so the rule hardly ever fires. <a class="rules-link" href="#fig-2" data-rules="010">Match on its own</a> is the surprise. It is the only rule about direction, and by itself it lines up nearly the whole box. Groups form too, though nothing pulls the fish together: two fish swimming side by side at the same speed never drift apart, so every chance meeting lasts. <a class="rules-link" href="#fig-2" data-rules="001">Stay close on its own</a> does the opposite. It builds clumps, but the clumps never agree where to go, and with nothing to keep them apart, fish pile on top of each other.</p>
+
+          <p>The pairs are where recognisable shapes appear. <a class="rules-link" href="#fig-2" data-rules="110">Keep apart with match</a> is a school: everyone heading the same way, nobody overlapping. <a class="rules-link" href="#fig-2" data-rules="101">Keep apart with stay close</a> is a swarm, together but going nowhere. And <a class="rules-link" href="#fig-2" data-rules="111">all three</a> together?</p>
+        </div>
+
+        <figure class="figure figure--table" id="table-1">
+          <table class="data">
+            <thead><tr><th scope="col">Rules on</th><th scope="col"><i>P</i></th><th scope="col">Nearest neighbour</th><th scope="col">Overlapping</th><th scope="col">In the biggest group</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">None</th><td>0.13</td><td>3.95</td><td>0%</td><td>5%</td></tr>
+              <tr><th scope="row">Keep apart</th><td>0.14</td><td>3.80</td><td>1%</td><td>4%</td></tr>
+              <tr><th scope="row">Match</th><td>0.98</td><td>1.49</td><td>4%</td><td>34%</td></tr>
+              <tr><th scope="row">Stay close</th><td>0.13</td><td>1.33</td><td>8%</td><td>43%</td></tr>
+              <tr><th scope="row">Keep apart + match</th><td>0.99</td><td>1.71</td><td>0%</td><td>44%</td></tr>
+              <tr><th scope="row">Keep apart + stay close</th><td>0.14</td><td>1.77</td><td>4%</td><td>17%</td></tr>
+              <tr><th scope="row">Match + stay close</th><td>0.18</td><td>1.18</td><td>5%</td><td>33%</td></tr>
+              <tr><th scope="row">All three</th><td>0.33</td><td>1.44</td><td>1%</td><td>31%</td></tr>
+            </tbody>
+          </table>
+          <figcaption><b>Table 1.</b> What each combination of rules does. Each row is the average of ten runs of Figure 2’s box, measured after 90 seconds. Distances are in body lengths; two fish overlap when they are closer than 0.3 body lengths, and belong to the same group when a chain of fish less than 2 body lengths apart connects them. The repository’s <code>npm run shoal-rules</code> reproduces every number.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <p>The last row is the interesting one. With all three rules on, the result is not settled: across those ten runs, <i>P</i> ended anywhere between 0.06 and 0.83. Sometimes the groups swim in step and sometimes they only mill about. The three rules are not enough to decide; something else is. That something is the size of the rings.</p>
+
+          <details class="maths">
+            <summary><span class="maths__label">The mathematics</span> A box with no edges, and one number for agreement</summary>
+            <div class="maths__body">
+              <p>The box runs from <span data-tex="-L/2"></span> to <span data-tex="L/2"></span> in each direction. After every step, a fish that has crossed an edge is put back on the opposite side:</p>
+              <div class="eq" data-tex-display="x \leftarrow x - L\,\operatorname{round}(x/L)"></div>
+              <p>The same trick measures distances. Two fish near opposite edges are really close together, across the edge. So each difference in position is wrapped the same way before it is used, which always picks the shorter of the two ways round. Physicists call this the <i>minimum image convention</i>:</p>
+              <div class="eq" data-tex-display="\Delta x_{ij} = (x_j - x_i) - L\,\operatorname{round}\!\Big(\frac{x_j - x_i}{L}\Big)"></div>
+              <p>It works as long as every ring fits comfortably inside the box: here the outer ring has radius 13 and the box is 60 across. Topologically, gluing the left edge to the right and the top to the bottom turns the square into a torus, the surface of a doughnut.</p>
+              <p>Agreement is measured by the <i>polarisation</i>, the length of the average direction:</p>
+              <div class="eq" data-tex-display="P = \Big|\frac{1}{N}\sum_{i=1}^{N} \hat{\mathbf{v}}_i\Big|, \qquad 0 \le P \le 1"></div>
+              <p>If the directions are random and independent, the cross terms average to zero and <span data-tex="\mathbb{E}[P^2] = 1/N"></span> exactly, so <i>P</i> is typically about <span data-tex="1/\sqrt{N}"></span>. For <span data-tex="N = 60"></span> that is 0.13, which is why a shoal with no rules never reaches zero.</p>
+            </div>
+          </details>
+        </div>
+
         <section class="soon soon--paper" aria-labelledby="soon-title">
           <p class="part__n">Coming next</p>
-          <h3 id="soon-title" class="soon__title">Part two: build your own shoal</h3>
-          <p>Switch the three rules on one at a time and see what each one does alone. Until then, try the rules for yourself in the challenge: <a href="make-a-shape/index.html">Make a Shape</a>.</p>
+          <h3 id="soon-title" class="soon__title">Part three: from swarm to school</h3>
+          <p>Keep all three rules and change only the width of the match ring. In our runs a narrow ring left the fish milling about, and a ring fourteen body lengths wide made them school every time. In between is something stranger. Until then, try the rules for yourself in the challenge: <a href="make-a-shape/index.html">Make a Shape</a>.</p>
         </section>
       </article>
     </main>
 
     <footer class="tp-foot">
-      <p>On the cover: 1,200 fish swimming in three dimensions, holding station around a point in open water. Each follows its seven nearest neighbours and keeps a body length or so of space; fish that see the shark dart away at up to twice their cruising speed. Following a fixed number of nearest neighbours is a rule first measured in starlings (Ballerini et al., 2008); studies of golden shiners suggest that fish respond to the neighbours they can actually see (Strandburg-Peshkin et al., 2013), which in a dense shoal is a similar handful. The rest of the issue uses a simpler two-dimensional model to explain the rules. A second, invisible shoal swims alongside with exactly the same random jostling but no shark; a fish counts as “swimming differently” when its heading differs from its twin’s by more than 30°.</p>
+      <p>On the cover: 1,200 fish swimming in three dimensions, holding station around a point in open water. Each follows its seven nearest neighbours and keeps a body length or so of space; fish that see the shark dart away at up to twice their cruising speed. Following a fixed number of nearest neighbours, about six or seven, is a rule measured in starlings (Ballerini et al., <i>PNAS</i>, 2008). Fish may work differently: in schools of golden shiners, a network built from the neighbours each fish could actually see predicted how a change in behaviour spread better than rules based on a fixed distance or a fixed number of neighbours (Strandburg-Peshkin et al., <i>Current Biology</i>, 2013). The cover keeps the simpler seven-neighbour rule. The rest of the issue uses a simpler two-dimensional model to explain the rules. A second, invisible shoal swims alongside with exactly the same random jostling but no shark; a fish counts as “swimming differently” when its heading differs from its twin’s by more than 30°.</p>
     </footer>
 
     <script type="module" src="../src/shoals.js"></script>

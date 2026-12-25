@@ -37,13 +37,13 @@ function makeFlock(id, rules) {
   host.className = 'ms-flock';
   host.innerHTML = `
     <div class="stage ms-stage">
-      <canvas role="img" aria-label="Flock ${id}: a hundred birds seen from above, following three rules"></canvas>
-      <span class="ms-tag">Flock ${id}</span>
+      <canvas role="img" aria-label="Shoal ${id}: a hundred fish seen from above, following three rules"></canvas>
+      <span class="ms-tag">Shoal ${id}</span>
       <span class="tp-ff" hidden>fast-forward ×${SHAPE.fastSpeed}</span>
     </div>
     <div class="tp-controls">
       <div class="tp-dial">
-        <label for="ms-${id}-o">Match: how far each bird looks to match headings, <i>Δo</i></label>
+        <label for="ms-${id}-o">Match: how far each fish looks to match headings, <i>Δo</i></label>
         <input type="range" id="ms-${id}-o" min="0" max="${SHAPE.dOriMax}" step="0.5" value="${rules.dOri}" />
         <div class="tp-dial__ends"><span>no one</span><output for="ms-${id}-o">Δo = ${f1(rules.dOri)}</output><span>far</span></div>
       </div>
@@ -60,7 +60,7 @@ function makeFlock(id, rules) {
         <button class="tp-btn tp-btn--glow" type="button" data-read>Take a reading</button>
         <button class="tp-btn" type="button" data-scatter>Scatter</button>
       </div>
-      <p class="tp-status" data-status>Watch the flock for a while, then take a reading.</p>
+      <p class="tp-status" data-status>Watch the shoal for a while, then take a reading.</p>
     </div>`;
   $('ms-fields').append(host);
 
@@ -92,7 +92,7 @@ function makeFlock(id, rules) {
     fl.q(`output[for="ms-${id}-a"]`).textContent = `Δa = ${f1(model.p.dAtt)}`;
     if (fl.last) fl.last.fresh = false;
     fl.watcher.reset();
-    if (fl.inst.busy) { fl.inst.cancel(); busy(fl, false); status(fl, 'Reading cancelled: the rules changed. The flock keeps flying with the new ones.'); }
+    if (fl.inst.busy) { fl.inst.cancel(); busy(fl, false); status(fl, 'Reading cancelled: the rules changed. The shoal keeps swimming with the new ones.'); }
   };
   dO.addEventListener('input', onDial);
   dA.addEventListener('input', onDial);
@@ -134,7 +134,7 @@ function onStep(fl, t) {
     const ev = fl.watcher.push(t, classify(mP, mM));
     if (ev && !state.finished) {
       state.switches.push({ ...ev, dOri: fl.model.p.dOri, dAtt: fl.model.p.dAtt });
-      announce(`Flock ${fl.id} changed by itself, from ${SHAPE_WORDS[ev.from]} to ${SHAPE_WORDS[ev.to]}.`);
+      announce(`Shoal ${fl.id} changed by itself, from ${SHAPE_WORDS[ev.from]} to ${SHAPE_WORDS[ev.to]}.`);
       renderNotes();
     }
   }
@@ -154,7 +154,7 @@ function record(fl, res) {
   fl.last = { shape, dOri: r.dOri, dAtt: r.dAtt, fresh: true };
   const extra = shape === 'split' ? ` (${groups} separate groups)` : '';
   status(fl, `Reading: ${SHAPE_WORDS[shape]}${extra}. P = ${f2(r.P)}, M = ${f2(r.M)}, after ${Math.round(r.settleTime)} s to settle.`);
-  announce(`Flock ${fl.id}: ${SHAPE_WORDS[shape]}. P ${f2(r.P)}, M ${f2(r.M)}.`);
+  announce(`Shoal ${fl.id}: ${SHAPE_WORDS[shape]}. P ${f2(r.P)}, M ${f2(r.M)}.`);
 
   if (state.stage === 1 && ['swarm', 'mill', 'school'].includes(shape) && !state.stamps[shape]) {
     state.stamps[shape] = { dOri: r.dOri, dAtt: r.dAtt };
@@ -183,8 +183,8 @@ function enterStage2() {
   makeFlock('B', { ...SHAPE.start });
   A.view.recentre();
   $('ms-stage2').hidden = false;
-  $('ms-meta').textContent = 'Stage 2 · two flocks, one recipe';
-  announce('All three stamps. Stage two: a second flock has appeared.');
+  $('ms-meta').textContent = 'Stage 2 · two shoals, one recipe';
+  announce('All three stamps. Stage two: a second shoal has appeared.');
   renderBook();
 }
 
@@ -196,10 +196,10 @@ function finish() {
   if (state.solved) {
     const a = flocks[0].last; const b = flocks[1].last;
     $('ms-end-title').textContent = 'Same rules, two shapes';
-    $('ms-end-text').textContent = `Flock A is ${SHAPE_WORDS[a.shape]} and flock B is ${SHAPE_WORDS[b.shape]}, with Δo ≈ ${f1(a.dOri)} and Δa ≈ ${f1(a.dAtt)} for both. The rules alone did not decide the shape; where each flock came from did. This page has ${notes.length} of ${SHAPE_NOTES.length} field notes.`;
+    $('ms-end-text').textContent = `Shoal A is ${SHAPE_WORDS[a.shape]} and shoal B is ${SHAPE_WORDS[b.shape]}, with Δo ≈ ${f1(a.dOri)} and Δa ≈ ${f1(a.dAtt)} for both. The rules alone did not decide the shape; where each shoal came from did. This page has ${notes.length} of ${SHAPE_NOTES.length} field notes.`;
   } else {
     $('ms-end-title').textContent = 'A page left open';
-    $('ms-end-text').textContent = `You made ${Object.keys(state.stamps).length} of the three shapes${state.stage === 2 ? ', and the two flocks have not yet held different shapes with the same rules' : ''}. That puzzle stays open for another evening. This page has ${notes.length} of ${SHAPE_NOTES.length} field notes.`;
+    $('ms-end-text').textContent = `You made ${Object.keys(state.stamps).length} of the three shapes${state.stage === 2 ? ', and the two shoals have not yet held different shapes with the same rules' : ''}. That puzzle stays open for another evening. This page has ${notes.length} of ${SHAPE_NOTES.length} field notes.`;
   }
   savePage(notes);
   renderBook();
@@ -243,7 +243,7 @@ const GLYPH = {
 };
 
 function mapSvg() {
-  let s = `<svg viewBox="0 0 ${MAP} ${MAP}" role="img" aria-label="Map of the flock's shape: heading together P across, circling M up">`;
+  let s = `<svg viewBox="0 0 ${MAP} ${MAP}" role="img" aria-label="Map of the shoal's shape: heading together P across, circling M up">`;
   s += `<rect class="r-mill" x="${MX(0)}" y="${MY(1)}" width="${MX(1) - MX(0)}" height="${MY(0.5) - MY(1)}"/>`;
   s += `<rect class="r-school" x="${MX(0.6)}" y="${MY(0.5)}" width="${MX(1) - MX(0.6)}" height="${MY(0) - MY(0.5)}"/>`;
   s += `<rect class="r-swarm" x="${MX(0)}" y="${MY(0.35)}" width="${MX(0.35) - MX(0)}" height="${MY(0) - MY(0.35)}"/>`;
@@ -254,7 +254,7 @@ function mapSvg() {
   s += `<text class="r-tick" x="${MX(0)}" y="${MY(0) + 15}" text-anchor="middle">0</text><text class="r-tick" x="${MX(1)}" y="${MY(0) + 15}" text-anchor="middle">1</text><text class="r-tick" x="${MX(0) - 8}" y="${MY(1) + 4}" text-anchor="end">1</text>`;
   s += `<text class="r-label" x="${MX(0.5)}" y="${MAP - 4}" text-anchor="middle">heading together, P</text>`;
   s += `<text class="r-label" transform="translate(11 ${MY(0.5)}) rotate(-90)" text-anchor="middle">circling, M</text>`;
-  for (const r of state.readings) s += `<g class="m-read${r.flock === 'B' ? ' is-b' : ''}">${GLYPH[r.shape](MX(r.P), MY(r.M))}<title>Flock ${r.flock}: ${SHAPE_WORDS[r.shape]}, Δo ${f1(r.dOri)}, Δa ${f1(r.dAtt)}</title></g>`;
+  for (const r of state.readings) s += `<g class="m-read${r.flock === 'B' ? ' is-b' : ''}">${GLYPH[r.shape](MX(r.P), MY(r.M))}<title>Shoal ${r.flock}: ${SHAPE_WORDS[r.shape]}, Δo ${f1(r.dOri)}, Δa ${f1(r.dAtt)}</title></g>`;
   for (const fl of flocks) s += `<g class="m-live${fl.id === 'B' ? ' is-b' : ''}" data-live="${fl.id}"><path/><circle r="5.5"/></g>`;
   return `${s}</svg>`;
 }
@@ -272,14 +272,14 @@ function drawLive() {
     if (fl.inst.busy) {
       const p = fl.inst.progress(fl.model.time);
       status(fl, p.phase === 'settling'
-        ? `Waiting for the flock to settle: ${Math.round(p.elapsed)} s${p.drift === null ? '' : ` · its shape drifted ${f2(p.drift)} in the last 10 s (settled below ${SHAPE.settleTolerance})`}`
+        ? `Waiting for the shoal to settle: ${Math.round(p.elapsed)} s${p.drift === null ? '' : ` · its shape drifted ${f2(p.drift)} in the last 10 s (settled below ${SHAPE.settleTolerance})`}`
         : `Settled after ${Math.round(fl.inst.settleTime)} s. Reading: ${Math.min(10, Math.floor(p.readFor))} of 10 s`);
     }
   }
   if (flocks[0]?.trail.length) {
     $('ms-map-read').textContent = flocks.map((fl) => {
       const [P, M] = fl.trail.at(-1) ?? [0, 0];
-      return `Flock ${fl.id}: P ${f2(P)}, M ${f2(M)}, ${SHAPE_WORDS[classify(P, M)]}`;
+      return `Shoal ${fl.id}: P ${f2(P)}, M ${f2(M)}, ${SHAPE_WORDS[classify(P, M)]}`;
     }).join(' · ');
   }
   requestAnimationFrame(drawLive);
@@ -338,7 +338,7 @@ function renderJournal() {
   $('ms-pages').innerHTML = pages.map((p) => {
     const date = new Date(p.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
     const art = ['swarm', 'mill', 'school'].map((k) => `<span class="ms-mini${p.stamps[k] ? ' is-got' : ''}">${STAMP_ART[k]}</span>`).join('');
-    return `<li><div class="ms-minis">${art}</div><div><b>${date}</b><span>${p.readings} readings · ${p.solved ? 'same rules, two shapes' : 'two-flock puzzle open'} · ${p.notes.length} of ${SHAPE_NOTES.length} notes</span></div></li>`;
+    return `<li><div class="ms-minis">${art}</div><div><b>${date}</b><span>${p.readings} readings · ${p.solved ? 'same rules, two shapes' : 'two-shoal puzzle open'} · ${p.notes.length} of ${SHAPE_NOTES.length} notes</span></div></li>`;
   }).join('');
 }
 

@@ -31,7 +31,7 @@ export const SHAPE_WORDS = {
   swarm: 'a swarm',
   mill: 'a mill',
   school: 'a school',
-  split: 'a flock in pieces',
+  split: 'a shoal in pieces',
   unclear: 'no clear shape',
 };
 
@@ -151,35 +151,35 @@ export function sameRulesSameShape(a, b) {
 export const SHAPE_NOTES = [
   {
     id: 'swarm',
-    title: 'A swarm is still a flock',
+    title: 'A swarm is still a shoal',
     link: ['../../synchrony/index.html#three', 'Issue 1, measuring collective order'],
     find: (h) => h.find((x) => x.shape === 'swarm'),
-    text: (x) => `You read P = ${x.P.toFixed(2)} and M = ${x.M.toFixed(2)}: no direction and no turning, yet the birds stayed in one group. Both meters only measure how birds are heading, not where they are. A flock can be perfectly together and score zero on both, which is why one number is never the whole story of a crowd.`,
+    text: (x) => `You read P = ${x.P.toFixed(2)} and M = ${x.M.toFixed(2)}: no direction and no turning, yet the fish stayed in one group. Both meters only measure how fish are heading, not where they are. A shoal can be perfectly together and score zero on both, which is why one number is never the whole story of a crowd.`,
   },
   {
     id: 'ring',
     title: 'The ring has no centre',
     link: null,
     find: (h) => h.find((x) => x.shape === 'mill'),
-    text: (x) => `With an orientation zone of ${f1(x.dOri)} the flock turned into a ring, M = ${x.M.toFixed(2)}. Nothing sits at the middle and no bird is steering round it: each one is only chasing the birds just ahead, which are chasing the birds ahead of them. Schools of fish do the same, and divers call it a torus or a bait ball.`,
+    text: (x) => `With an orientation zone of ${f1(x.dOri)} the shoal turned into a ring, M = ${x.M.toFixed(2)}. Nothing sits at the middle and no fish is steering round it: each one is only chasing the fish just ahead, which are chasing the fish ahead of them. Real schools do the same, and divers call it a torus or a bait ball.`,
   },
   {
     id: 'split',
     title: 'Pulling apart',
     link: null,
     find: (h) => h.find((x) => x.shape === 'split'),
-    text: (x) => `With an attraction zone of ${f1(x.dAtt)}, the flock came apart. A bird is held only by the neighbours it can see; when two groups drift out of each other’s range, nothing pulls them back. Real starlings seem to avoid this by following their nearest six or seven neighbours however far away they are, rather than everyone within a distance.`,
+    text: (x) => `With an attraction zone of ${f1(x.dAtt)}, the shoal came apart. A fish is held only by the neighbours it can see; when two groups drift out of each other’s range, nothing pulls them back. Starlings seem to avoid this by following their nearest six or seven neighbours however far away they are, rather than everyone within a distance; the shoal on this issue’s cover does the same.`,
   },
   {
     id: 'mind',
     title: 'Changing its mind',
     link: null,
     find: (h, ev) => ev.switches?.[0],
-    text: (x) => `Without your touching a dial, the flock went from ${SHAPE_WORDS[x.from]} to ${SHAPE_WORDS[x.to]}, at an orientation zone of ${f1(x.dOri)}. Near the edge of the range where both shapes are possible, one shape is only just stable, and the random jostling of individual birds is enough, sooner or later, to tip the whole flock into the other.`,
+    text: (x) => `Without your touching a dial, the shoal went from ${SHAPE_WORDS[x.from]} to ${SHAPE_WORDS[x.to]}, at an orientation zone of ${f1(x.dOri)}. Near the edge of the range where both shapes are possible, one shape is only just stable, and the random jostling of individual fish is enough, sooner or later, to tip the whole shoal into the other.`,
   },
   {
     id: 'remembers',
-    title: 'The flock remembers',
+    title: 'The shoal remembers',
     link: ['../../synchrony/tipping-point/index.html', 'The Tipping Point, Issue 1'],
     find: (h, ev) => {
       if (ev.solved) return { solved: true };
@@ -189,7 +189,7 @@ export const SHAPE_NOTES = [
       }
       return null;
     },
-    text: (x) => `${x.solved ? 'Two flocks, the same rules, two shapes.' : `At an orientation zone of ${f1(x.dOri)} you have read both a mill and a school.`} The rules do not decide the shape on their own: a flock that arrives as a school stays a school, one that arrives as a ring stays a ring. Physicists call this hysteresis; Couzin and colleagues, who found it in this model in 2002, called it collective memory. In Issue 1 the fireflies only seemed to remember. These birds really do.`,
+    text: (x) => `${x.solved ? 'Two shoals, the same rules, two shapes.' : `At an orientation zone of ${f1(x.dOri)} you have read both a mill and a school.`} The rules do not decide the shape on their own: a shoal that arrives as a school stays a school, one that arrives as a ring stays a ring. Physicists call this hysteresis; Couzin and colleagues, who found it in this model in 2002, called it collective memory. In Issue 1 the fireflies only seemed to remember. These fish really do.`,
   },
 ];
 

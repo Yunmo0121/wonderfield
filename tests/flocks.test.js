@@ -171,3 +171,53 @@ describe('Zone model: the wrap-around box and the rule switches (Part two)', () 
     expect(() => new ZoneFlock({ box: 20, grid: true })).toThrow();
   });
 });
+
+// ---------------------------------------------------------------- Part two's measurements
+import { measure, COMBOS, BOX } from '../src/worlds/flock/shoalStats.js';
+import { SAYS, keyOf } from '../src/ui/buildShoal.js';
+
+describe('Part two: measuring a shoal in a box', () => {
+  const two = (x1, y1, x2, y2, h1 = 0, h2 = 0) => {
+    const f = new ZoneFlock({ count: 2, box: 10 }, 1);
+    f.x[0] = x1; f.y[0] = y1; f.x[1] = x2; f.y[1] = y2;
+    f.vx[0] = Math.cos(h1); f.vy[0] = Math.sin(h1); f.vx[1] = Math.cos(h2); f.vy[1] = Math.sin(h2);
+    return f;
+  };
+
+  it('measures distance the short way round, across the edge', () => {
+    const m = measure(two(-4.9, 0, 4.9, 0));
+    expect(m.nearest).toBeCloseTo(0.2, 10);
+    expect(m.overlap).toBe(1);
+    expect(m.largest).toBe(1);
+  });
+
+  it('P is 1 for fish in step and 0 for fish head to head', () => {
+    expect(measure(two(0, 0, 3, 3, 0.7, 0.7)).P).toBeCloseTo(1, 10);
+    expect(measure(two(0, 0, 3, 3, 0, Math.PI)).P).toBeCloseTo(0, 10);
+  });
+
+  it('fish more than two body lengths apart are separate groups', () => {
+    const m = measure(two(0, 0, 0, 2.5));
+    expect(m.largest).toBe(0.5);
+    expect(m.overlap).toBe(0);
+  });
+
+  it('has a caption for every one of the eight switch settings', () => {
+    expect(COMBOS).toHaveLength(8);
+    for (const [, rules] of COMBOS) expect(SAYS[keyOf(rules)]).toBeTruthy();
+  });
+
+  it('no rules: P stays near the random value 1/√60', () => {
+    let P = 0;
+    for (let s = 1; s <= 6; s++) { const f = new ZoneFlock({ ...BOX, keepApart: false, match: false, stayClose: false }, s); f.run(30); P += measure(f).P; }
+    expect(P / 6).toBeLessThan(0.25);
+  });
+
+  it('keep apart + match schools, with nobody overlapping (as Table 1 says)', () => {
+    const f = new ZoneFlock({ ...BOX, keepApart: true, match: true, stayClose: false }, 3);
+    f.run(90);
+    const m = measure(f);
+    expect(m.P).toBeGreaterThan(0.9);
+    expect(m.overlap).toBeLessThan(0.05);
+  });
+});

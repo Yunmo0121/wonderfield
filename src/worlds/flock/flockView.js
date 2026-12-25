@@ -1,13 +1,13 @@
-// Draws a ZoneFlock: dark chevrons on a winter-evening sky, a camera that
-// follows the flock, and (optionally) one bird's three zones as rings.
+// Draws a ZoneFlock as a shoal seen from above: dark fish on shallow water, a
+// camera that follows the shoal, and (optionally) one fish's three zones as rings.
 // It only reads the model; all maths stays in zoneModel.js.
 
 import { fitCanvasToDisplay, prefersReducedMotion } from '../../utils/helpers.js';
 
 const reduce = prefersReducedMotion();
 
-const SKY = [[0, '#5a6b80'], [0.55, '#97a3b4'], [1, '#d8bcb6']];
-const INK = 'rgba(24, 28, 34, 0.78)';
+const WATER = [[0, '#5f9ea3'], [0.55, '#86b8b6'], [1, '#b4d3c8']];
+const INK = 'rgba(18, 34, 40, 0.8)';
 
 export class FlockView {
   /**
@@ -17,8 +17,8 @@ export class FlockView {
    * @param {()=>number} o.speed      simulated seconds per real second, read every frame
    * @param {(t:number)=>void} [o.onStep]  called after every model step
    * @param {()=>boolean} [o.showZones]
-   * @param {()=>({x:number,y:number}|null)} [o.pointer]  the falcon, in CSS pixels on the canvas
-   * @param {(i:number)=>string|null} [o.colour]  a bird's colour, or null for ink
+   * @param {()=>({x:number,y:number}|null)} [o.pointer]  the shark, in CSS pixels on the canvas
+   * @param {(i:number)=>string|null} [o.colour]  a fish's colour, or null for ink
    * @param {number} [o.minSpan]  the camera never zooms in closer than this (body lengths)
    * @param {number} [o.birdScale]
    */
@@ -93,9 +93,9 @@ export class FlockView {
     const f = this.flock;
     const n = f.x.length;
 
-    // sky
+    // shallow water, seen from above
     const grad = g.createLinearGradient(0, 0, 0, H);
-    for (const [o, c] of SKY) grad.addColorStop(o, c);
+    for (const [o, c] of WATER) grad.addColorStop(o, c);
     g.fillStyle = grad;
     g.fillRect(0, 0, W, H);
 
@@ -115,7 +115,7 @@ export class FlockView {
     const X = (x) => W * fc.x + (x - this.cam.x) * z;
     const Y = (y) => H * fc.y - (y - this.cam.y) * z;
 
-    // one bird's zones
+    // one fish's zones
     const lx = (i) => this.px[i] + (f.x[i] - this.px[i]) * alpha;
     const ly = (i) => this.py[i] + (f.y[i] - this.py[i]) * alpha;
     if (this.showZones()) {
@@ -131,48 +131,56 @@ export class FlockView {
       g.setLineDash([]);
     }
 
-    // birds: a thin pair of wings, a "v" opening backwards along the heading,
-    // drawn as strokes so a dense flock reads as texture, not as dots
+    // fish: a slim dark body seen from above and a tail that beats from side
+    // to side, each fish on its own rhythm, so the shoal shimmers
     const size = Math.max(3 * dpr, Math.min(8 * dpr, 0.8 * z)) * this.birdScale;
-    g.lineWidth = Math.max(1, 1.25 * dpr * this.birdScale);
-    g.lineCap = 'round';
-    g.lineJoin = 'round';
     for (let i = 0; i < n; i++) {
       const x = X(lx(i)), y = Y(ly(i));
-      const hx = f.vx[i], hy = -f.vy[i];
-      const sx = -hy, sy = hx;
-      // wings flex a little with each bird's own beat, so the flock shimmers
-      const flap = 0.55 + 0.25 * Math.sin(this.flockTime() * 9 + i * 1.7);
-      g.strokeStyle = (i === 0 && this.showZones() ? '#7a1e1e' : this.colour?.(i)) ?? INK;
-      // two soft arcs meeting at the body, like a gull drawn with one stroke
-      const tipX = x - hx * size * 0.2, tipY = y - hy * size * 0.2;
+      const a = Math.atan2(-f.vy[i], f.vx[i]);
+      const beat = 0.35 * Math.sin(this.flockTime() * 7 + i * 1.7);
+      g.fillStyle = (i === 0 && this.showZones() ? '#7a1e1e' : this.colour?.(i)) ?? INK;
+      g.save();
+      g.translate(x, y);
+      g.rotate(a);
       g.beginPath();
-      for (const side of [1, -1]) {
-        const ex = x - hx * size * 0.45 + side * sx * size * (0.75 + 0.2 * flap);
-        const ey = y - hy * size * 0.45 + side * sy * size * (0.75 + 0.2 * flap);
-        const cx = x + hx * size * 0.35 + side * sx * size * 0.45;
-        const cy = y + hy * size * 0.35 + side * sy * size * 0.45;
-        g.moveTo(tipX, tipY);
-        g.quadraticCurveTo(cx, cy, ex, ey);
-      }
-      g.stroke();
+      g.moveTo(size * 1.0, 0);
+      g.quadraticCurveTo(size * 0.35, -size * 0.36, -size * 0.5, 0);
+      g.quadraticCurveTo(size * 0.35, size * 0.36, size * 1.0, 0);
+      g.fill();
+      g.translate(-size * 0.42, 0);
+      g.rotate(beat);
+      g.beginPath();
+      g.moveTo(0, 0);
+      g.lineTo(-size * 0.6, -size * 0.34);
+      g.lineTo(-size * 0.45, 0);
+      g.lineTo(-size * 0.6, size * 0.34);
+      g.closePath();
+      g.fill();
+      g.restore();
     }
 
-    // the falcon: a larger, sharper shape at the pointer, facing the flock
+    // the shark, seen from above: a long body with two pectoral fins, facing the shoal
     const pt = this.pointer?.();
     if (pt) {
       const x = pt.x * dpr, y = pt.y * dpr;
       const a = Math.atan2(H / 2 - y, W / 2 - x);
-      const hx = Math.cos(a), hy = Math.sin(a), sx = -hy, sy = hx, L = 15 * dpr;
-      g.fillStyle = '#6b2a17';
+      const L = 16 * dpr;
+      g.save();
+      g.translate(x, y); g.rotate(a);
+      g.fillStyle = '#2b3a40';
       g.beginPath();
-      g.moveTo(x + hx * L, y + hy * L);
-      g.lineTo(x - hx * L * 0.3 + sx * L * 1.1, y - hy * L * 0.3 + sy * L * 1.1);
-      g.lineTo(x - hx * L * 0.15, y - hy * L * 0.15);
-      g.lineTo(x - hx * L * 0.3 - sx * L * 1.1, y - hy * L * 0.3 - sy * L * 1.1);
-      g.closePath();
+      g.moveTo(L * 1.1, 0);
+      g.quadraticCurveTo(L * 0.5, -L * 0.32, -L * 0.9, -L * 0.08);
+      g.lineTo(-L * 1.35, -L * 0.45); g.lineTo(-L * 1.15, 0); g.lineTo(-L * 1.35, L * 0.45);
+      g.lineTo(-L * 0.9, L * 0.08);
+      g.quadraticCurveTo(L * 0.5, L * 0.32, L * 1.1, 0);
       g.fill();
-      g.strokeStyle = 'rgba(107, 42, 23, 0.35)';
+      g.beginPath();
+      g.moveTo(L * 0.35, -L * 0.2); g.lineTo(-L * 0.25, -L * 0.75); g.lineTo(-L * 0.05, -L * 0.2);
+      g.moveTo(L * 0.35, L * 0.2); g.lineTo(-L * 0.25, L * 0.75); g.lineTo(-L * 0.05, L * 0.2);
+      g.fill();
+      g.restore();
+      g.strokeStyle = 'rgba(43, 58, 64, 0.35)';
       g.setLineDash([3 * dpr, 4 * dpr]);
       g.beginPath(); g.arc(x, y, this.flock.p.fear * z, 0, Math.PI * 2); g.stroke();
       g.setLineDash([]);

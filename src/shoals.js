@@ -20,6 +20,7 @@ import { renderWordmarks } from './ui/wordmark.js';
 import { createMenu } from './ui/menu.js';
 import { renderMath } from './ui/layout.js';
 import { mountBirdEyes } from './ui/birdEyes.js';
+import { mountBuildShoal } from './ui/buildShoal.js';
 import 'katex/dist/katex.min.css';
 
 const $ = (id) => document.getElementById(id);
@@ -120,9 +121,19 @@ createMenu({
   sections: [
     ['#cover', 'The shark'],
     ['#one', 'Part one · Follow one fish'],
+    ['#two', 'Part two · Build your own shoal'],
     ['make-a-shape/index.html', 'Challenge · Make a Shape'],
   ],
 });
 void view;
 mountBirdEyes(document.getElementById('figure-eyes'));
+const build = mountBuildShoal(document.getElementById('figure-build'));
+// links in the prose set the switches: data-rules="110" is keep apart, match, stay close
+document.querySelectorAll('[data-rules]').forEach((a) => a.addEventListener('click', (e) => {
+  e.preventDefault();
+  const [k, m, c] = a.dataset.rules.split('').map((d) => d === '1');
+  build.setRules({ keepApart: k, match: m, stayClose: c });
+  build.scatter();
+  document.getElementById('fig-2').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+}));
 renderMath();
